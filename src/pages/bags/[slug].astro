@@ -65,7 +65,7 @@ const summary = bag.specs.map(([k, v]) => `${k.toLowerCase()}: ${v.toLowerCase()
 
   .body { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
   .ticket { position: sticky; top: 24px; background: var(--tag); padding: 26px 24px 22px; box-shadow: 0 1px 0 var(--tag-edge), 0 18px 36px -26px rgba(43,43,43,.55); }
-  .ticket::before { content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(43,43,43,.28); pointer-events: none; }
+  .ticket::before { content: ""; position: absolute; inset: 9px; border: 1px dashed rgba(43,43,43,.28); pointer-events: none; }
   .ticket h2 { color: var(--plum); border-bottom: 1.5px solid var(--charcoal); padding-bottom: 12px; margin-bottom: 14px; font-family: var(--sans); }
   .ticket dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; align-items: baseline; }
   .ticket dt { color: var(--ink-soft); }
