@@ -126,9 +126,9 @@ Everything in the shared "Nikole Diane" folder has been read: 381 files. Raw cop
 
 **Brand (binding):** Deep Plum `#6A1E3A`, Warm Ivory `#F4EFEA`, Charcoal `#2B2B2B`, Olive `#7A8B3C`; Playfair Display + Montserrat. The style guide PDF's swatches show this same palette. Its "Cyan Blue / Bondi Blue / Metallic Gold" labels are template leftovers, and the 2023 Style Guide doc is superseded. Logos: the "Nikole Diane" signature is the maker's mark (footer), and the "ND" monogram is the favicon.
 
-**Audience (decided):** theatre and film **costume shops**. Name: **Nikole Koch**. Public contact: email + Orem, Utah. Stack: Astro. See `PRODUCT.md`.
+**Audience (decided):** **Trove Brands, Pattern & Sample Maker, Bags & Accessories** (Lehi, UT). Bags and pattern → prototype lead the site. Name: **Nikole Koch**. Public contact: email + Orem, Utah. Stack: Astro. See `PRODUCT.md`.
 
-**Site map, re-weighted for costume shops** (from the helper's site map and blueprint):
+**Site map (to be re-weighted for the Trove role; bags first)** (from the helper's site map and blueprint):
 1. Home: a costume shown with its process, from rendering to pattern to performer
 2. Costume & Gowns: medieval bell-sleeve gown (rendering, pattern and finals all exist), 3D-flower ball gown (sketch and editorial shoot), butterfly tulle gown (sketch and shoot), teal crystal ball gown, lavender lace beaded gown, leather corset with armor
 3. Pattern Engineering & Construction: NK001 shirt production pattern, Stone cushion pattern, beetle bag pattern sets, muslin and crinoline
