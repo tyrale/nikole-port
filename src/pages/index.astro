@@ -10,7 +10,6 @@ import medPattern from '../assets/work/medieval-pattern.jpg';
 import stone from '../assets/work/pattern-stone.jpg';
 import shirt from '../assets/work/pattern-shirt.jpg';
 import chair from '../assets/work/chair.png';
-import loveseat from '../assets/work/loveseat.png';
 import pillow from '../assets/work/pillow.png';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -111,10 +110,6 @@ const rest = bags.filter((b) => b !== sling);
         <Picture src={chair} alt="Red velvet wingback chair with a channel-tufted scalloped fan back" widths={[360, 600, 900]} sizes="(max-width: 820px) 60vw, 28vw" formats={['avif', 'webp']} loading="lazy" />
         <figcaption><span class="tag-text">Upholstery</span><b>Scalloped velvet chair</b></figcaption>
       </figure>
-      <figure class="loose">
-        <Picture src={loveseat} alt="Pale blue button-tufted loveseat with a skirted base" widths={[400, 700, 1000]} sizes="(max-width: 820px) 80vw, 40vw" formats={['avif', 'webp']} loading="lazy" />
-        <figcaption><span class="tag-text">Upholstery</span><b>Tufted loveseat</b></figcaption>
-      </figure>
     </div>
   </section>
 
@@ -203,7 +198,7 @@ const rest = bags.filter((b) => b !== sling);
   .spread .flat :global(img) { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; mix-blend-mode: multiply; }
   .loose :global(img) { filter: drop-shadow(0 16px 16px rgba(43,43,43,.2)); }
   .loose.pillow :global(img) { max-height: 420px; width: auto; }
-  .upholstery { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 72px); padding: 64px var(--gutter) 0; align-items: end; max-width: 1180px; margin-left: auto; }
+  .upholstery { display: grid; grid-template-columns: minmax(0, 22rem); justify-content: center; padding: 72px var(--gutter) 0; }
 
   /* About */
   .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); padding: 160px var(--gutter) 0; align-items: start; }
@@ -235,7 +230,7 @@ const rest = bags.filter((b) => b !== sling);
     .spread { grid-template-columns: 1fr 1fr; }
     .spread .pillow { grid-column: span 2; width: 55%; justify-self: center; }
     .spread .flat:nth-child(2) { margin-bottom: 0; }
-    .upholstery { grid-template-columns: 1fr; }
+    .upholstery { grid-template-columns: minmax(0, 18rem); }
   }
   @media (max-width: 560px) {
     .table { grid-template-columns: 1fr; gap: 36px; }
