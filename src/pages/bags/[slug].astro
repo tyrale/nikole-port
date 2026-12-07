@@ -1,0 +1,92 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { bags, type Bag } from '../../data/bags';
+
+export function getStaticPaths() {
+  return bags.map((bag, i) => ({
+    params: { slug: bag.slug },
+    props: { bag, prev: bags[(i - 1 + bags.length) % bags.length], next: bags[(i + 1) % bags.length] },
+  }));
+}
+interface Props { bag: Bag; prev: Bag; next: Bag }
+const { bag, prev, next } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const no = String(bag.no).padStart(2, '0');
+const summary = bag.specs.map(([k, v]) => `${k.toLowerCase()}: ${v.toLowerCase()}`).join('; ');
+---
+<Base title={`${bag.name} · Nikole Koch`} description={`${bag.name}, drafted and sewn by Nikole Koch. ${summary}.`}>
+  <article class="detail">
+    <a class="back tag-text" href={`${base}#bags`}>
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6 2L1 7l5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      All bags
+    </a>
+    <header class="head">
+      <p class="tag-text">No. {no} of {bags.length} · {bag.type}</p>
+      <h1>{bag.name}</h1>
+    </header>
+
+    <div class="body">
+      <aside class="ticket" aria-labelledby="notes-h">
+        <span class="notch-t" aria-hidden="true"></span>
+        <h2 id="notes-h" class="tag-text">Construction notes</h2>
+        <dl>
+          {bag.specs.map(([k, v]) => <><dt class="tag-text">{k}</dt><dd>{v}</dd></>)}
+        </dl>
+        {bag.note && <p class="note">{bag.note}</p>}
+        <p class="by tag-text">Pattern and sample: Nikole Koch</p>
+      </aside>
+
+      <div class="photos">
+        {bag.photos.map((p, i) => (
+          <figure class={i === 0 ? 'lead' : ''}>
+            <Picture src={p.src} alt={p.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 92vw, 62vw" formats={['avif', 'webp']} loading={i === 0 ? 'eager' : 'lazy'} />
+            {p.caption && <figcaption class="tag-text">{p.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="More bags">
+      <a href={`${base}bags/${prev.slug}/`} rel="prev"><span class="tag-text">Previous</span><b>{prev.name}</b></a>
+      <a href={`${base}bags/${next.slug}/`} rel="next"><span class="tag-text">Next</span><b>{next.name}</b></a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .detail { padding: 8px var(--gutter) 0; }
+  .back { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-soft); padding: 10px 0; }
+  .back svg { width: 14px; height: 14px; }
+  .back:hover { color: var(--plum); }
+  .head { padding: 28px 0 40px; display: grid; gap: 10px; }
+  .head .tag-text { color: var(--ink-soft); }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: .95; letter-spacing: -.028em; color: var(--plum); font-style: italic; font-weight: 450; max-width: 16ch; }
+
+  .body { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .ticket { position: sticky; top: 24px; background: var(--tag); padding: 26px 24px 22px; box-shadow: 0 1px 0 var(--tag-edge), 0 18px 36px -26px rgba(43,43,43,.55); }
+  .ticket::before { content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(43,43,43,.28); pointer-events: none; }
+  .ticket h2 { color: var(--plum); border-bottom: 1.5px solid var(--charcoal); padding-bottom: 12px; margin-bottom: 14px; font-family: var(--sans); }
+  .ticket dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; align-items: baseline; }
+  .ticket dt { color: var(--ink-soft); }
+  .ticket dd { margin: 0; font-size: .9375rem; line-height: 1.4; }
+  .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--tag-edge); font: italic 400 1.05rem/1.45 var(--serif); }
+  .by { margin-top: 18px; color: var(--ink-soft); }
+
+  .photos { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+  .photos figure { margin: 0; }
+  .photos :global(img) { width: 100%; max-height: 86vh; object-fit: contain; object-position: left top; }
+  .photos figcaption { padding-top: 10px; color: var(--ink-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 96px; border-top: 1.5px dashed rgba(43,43,43,.5); padding-top: 28px; }
+  .pager a { display: grid; gap: 6px; text-decoration: none; padding: 8px 0; }
+  .pager a[rel="next"] { text-align: right; }
+  .pager .tag-text { color: var(--ink-soft); }
+  .pager b { font: italic 500 clamp(1.15rem, 2vw, 1.6rem)/1.2 var(--serif); color: var(--plum); }
+  .pager a:hover b { text-decoration: underline; text-underline-offset: .2em; }
+
+  @media (max-width: 900px) {
+    .body { grid-template-columns: 1fr; }
+    .ticket { position: static; }
+  }
+</style>

@@ -19,3 +19,7 @@ _raw/
 *.psd
 *.ai
 *.indd
+node_modules/
+dist/
+.astro/
+.impeccable/review/

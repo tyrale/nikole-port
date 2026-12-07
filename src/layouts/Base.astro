@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import signature from '../assets/logo-signature.png';
+
+interface Props { title: string; description: string; current?: 'bags' | 'work' | 'about' }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const email = 'fabricfind29@gmail.com';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F4EFEA" />
+  <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Primary">
+    <a class="mark" href={base}>Nikole Koch</a>
+    <ul>
+      <li><a href={`${base}#bags`}>Bags</a></li>
+      <li><a href={`${base}#range`}>Pattern work</a></li>
+      <li><a href={`${base}#about`}>About</a></li>
+      <li><a href={`${base}Nikole-Koch-Resume.pdf`}>Résumé</a></li>
+      <li><a href={`mailto:${email}`}>Email</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="sig" role="img" aria-label="Nikole Diane signature mark" style={`--sig:url(${signature.src})`}></div>
+    <p class="tag-text">Nikole Koch · Patternmaker &amp; sample maker · Orem, Utah</p>
+    <p><a href={`mailto:${email}`}>{email}</a></p>
+  </footer>
+</body>
+</html>
+
+<style>
+  .foot { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 72px var(--gutter) 56px; border-top: 1.5px dashed rgba(43,43,43,.5); margin-top: 96px; }
+  .sig { width: 220px; aspect-ratio: 1; margin: -60px 0 -70px; background: var(--plum); -webkit-mask: var(--sig) center / contain no-repeat; mask: var(--sig) center / contain no-repeat; }
+  .foot .tag-text { color: var(--ink-soft); }
+  .foot a { font: italic 500 1.25rem/1.2 var(--serif); color: var(--plum); }
+</style>
