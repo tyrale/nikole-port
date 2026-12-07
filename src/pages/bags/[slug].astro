@@ -22,8 +22,8 @@ const summary = bag.specs.map(([k, v]) => `${k.toLowerCase()}: ${v.toLowerCase()
       All bags
     </a>
     <header class="head">
-      <p class="tag-text">No. {no} of {bags.length} · {bag.type}</p>
       <h1>{bag.name}</h1>
+      <p class="tag-text">{bag.type} · No. {no} of {bags.length}</p>
     </header>
 
     <div class="body">
@@ -87,6 +87,6 @@ const summary = bag.specs.map(([k, v]) => `${k.toLowerCase()}: ${v.toLowerCase()
 
   @media (max-width: 900px) {
     .body { grid-template-columns: 1fr; }
-    .ticket { position: static; }
+    .ticket { position: relative; top: 0; }
   }
 </style>

@@ -41,13 +41,13 @@ const rest = bags.filter((b) => b !== sling);
       <div class="piece stage pattern">
         <span class="notch-t" aria-hidden="true"></span><span class="notch-s" aria-hidden="true"></span>
         <Picture src={slingPattern} alt="Paper pattern pieces for the beetle sling backpack laid out on the floor" widths={[420, 640, 900]} sizes="(max-width: 900px) 70vw, 30vw" formats={['avif', 'webp']} loading="eager" />
-        <p class="stage-label"><span class="tag-text"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="currentColor"/></svg>Stage 1 · Pattern</span><b>Paper pattern</b></p>
+        <p class="stage-label"><b>Paper pattern</b><span class="tag-text"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="currentColor"/></svg>Stage 1 · Pattern</span></p>
       </div>
       <svg class="arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 8 C 44 4, 86 14, 110 50" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/><path d="M99 44 L110 51 L112 38" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       <div class="piece stage sample">
         <span class="notch-t" aria-hidden="true"></span><span class="notch-s" aria-hidden="true"></span>
         <Picture src={slingSample} alt="The finished teal and charcoal beetle sling backpack, worn across the back" widths={[420, 640, 900]} sizes="(max-width: 900px) 70vw, 28vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
-        <p class="stage-label"><span class="tag-text"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Stage 2 · Sample</span><b>{sling.name}</b><span class="stage-notes">Vinyl and fabric · zipper · D-rings · fabric lining. Each wing and the head are also pockets.</span><a class="stage-link" href={`${base}bags/${sling.slug}/`}>Construction notes and photos<span class="sr-only">: {sling.name}</span></a></p>
+        <p class="stage-label"><b>{sling.name}</b><span class="tag-text"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Stage 2 · Sample</span><span class="stage-notes">Vinyl and fabric · zipper · D-rings · fabric lining. Each wing and the head are also pockets.</span><a class="stage-link" href={`${base}bags/${sling.slug}/`}>Construction notes and photos<span class="sr-only">: {sling.name}</span></a></p>
       </div>
       <figcaption class="sr-only">The pattern pieces on the left became the sample on the right.</figcaption>
     </figure>
@@ -78,13 +78,13 @@ const rest = bags.filter((b) => b !== sling);
       <figure class="piece r-sketch">
         <span class="notch-t" aria-hidden="true"></span>
         <Picture src={medSketch} alt="Digital rendering of a medieval gown with long bell sleeves, in purple and gold" widths={[320, 520]} sizes="(max-width: 820px) 44vw, 20vw" formats={['avif', 'webp']} loading="lazy" />
-        <figcaption><span class="tag-text">Rendering</span><b>Medieval bell-sleeve gown</b></figcaption>
+        <figcaption><b>Medieval bell-sleeve gown</b><span class="tag-text">Rendering</span></figcaption>
       </figure>
       <svg class="arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 30 C 40 18, 78 18, 110 30" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/><path d="M99 22 L111 30 L99 38" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       <figure class="piece r-pattern">
         <span class="notch-t" aria-hidden="true"></span><span class="notch-s" aria-hidden="true"></span>
         <Picture src={medPattern} alt="Paper pattern pieces for the gown's bodice, skirt panels and bell sleeves laid on the floor" widths={[520, 800, 1100]} sizes="(max-width: 820px) 92vw, 50vw" formats={['avif', 'webp']} loading="lazy" />
-        <figcaption><span class="tag-text">Pattern</span><b>Bodice, skirt and sleeve pieces</b></figcaption>
+        <figcaption><b>Bodice, skirt and sleeve pieces</b><span class="tag-text">Pattern</span></figcaption>
       </figure>
     </div>
 
@@ -92,23 +92,23 @@ const rest = bags.filter((b) => b !== sling);
       <figure class="piece flat">
         <span class="notch-t" aria-hidden="true"></span>
         <Picture src={stone} alt="Curved paper pattern pieces for a stone-shaped cushion" widths={[400, 640, 900]} sizes="(max-width: 820px) 92vw, 34vw" formats={['avif', 'webp']} loading="lazy" />
-        <figcaption><span class="tag-text">Pattern · cushion</span><b>Stone cushion</b></figcaption>
+        <figcaption><b>Stone cushion</b><span class="tag-text">Pattern · cushion</span></figcaption>
       </figure>
       <figure class="piece flat">
         <span class="notch-s" aria-hidden="true"></span>
         <Picture src={shirt} alt="Production pattern for the NK001 shirt with its pattern card attached" widths={[400, 640, 900]} sizes="(max-width: 820px) 92vw, 34vw" formats={['avif', 'webp']} loading="lazy" />
-        <figcaption><span class="tag-text">Production pattern · apparel</span><b>NK001 shirt</b></figcaption>
+        <figcaption><b>NK001 shirt</b><span class="tag-text">Production pattern · apparel</span></figcaption>
       </figure>
       <figure class="loose pillow">
         <Picture src={pillow} alt="Beetle-shaped pillow in grey stripe with coral, peach and yellow segments" widths={[300, 500]} sizes="(max-width: 820px) 44vw, 18vw" formats={['avif', 'webp']} loading="lazy" />
-        <figcaption><span class="tag-text">Soft goods</span><b>Beetle pillow</b></figcaption>
+        <figcaption><b>Beetle pillow</b><span class="tag-text">Soft goods</span></figcaption>
       </figure>
     </div>
 
     <div class="upholstery">
       <figure class="loose">
         <Picture src={chair} alt="Red velvet wingback chair with a channel-tufted scalloped fan back" widths={[360, 600, 900]} sizes="(max-width: 820px) 60vw, 28vw" formats={['avif', 'webp']} loading="lazy" />
-        <figcaption><span class="tag-text">Upholstery</span><b>Scalloped velvet chair</b></figcaption>
+        <figcaption><b>Scalloped velvet chair</b><span class="tag-text">Upholstery</span></figcaption>
       </figure>
     </div>
   </section>
@@ -221,6 +221,9 @@ const rest = bags.filter((b) => b !== sling);
   }
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding-bottom: 72px; }
+    .intro { display: contents; }
+    .hero h1 { order: 1; } .lede { order: 2; } .actions { order: 3; } .stages { order: 4; } .spec { order: 5; }
+    .hero { gap: 0; } .lede { margin-top: 18px; } .actions { margin: 22px 0 28px; } .spec { margin-top: 36px; }
     .stages { max-width: 560px; }
     .about { grid-template-columns: 1fr; }
   }

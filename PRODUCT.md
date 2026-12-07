@@ -22,7 +22,7 @@ A portfolio that wins Nikole Koch an interview for the Trove Brands Pattern & Sa
 
 ## Positioning
 
-A patternmaker and sample maker with 20+ years of sewn-product work: about 24 original bags and accessories (duffels, backpacks, totes, crossbodies, pouches, dopp kits) plus couture gowns, costume, upholstery and production pillow runs. The rare claim is **3D form from 2D pattern across categories**: sculptural beetle bags, gusseted barrel duffels and boxed-corner pouches use the same drafting skill as a corseted bodice or a channel-back chair. Production proof: lead patternmaker and product development at Rock Pillows Supply Co. (50 units in 5 days for an HGTV showcase); production pattern with spec card (NK001). Teaches patternmaking. Exhibited: Smithsonian American Art Museum; WSJ and Seattle Magazine coverage.
+A patternmaker and sample maker with 30+ years of sewn-product work (per the Dec 2026 résumé): about 24 original bags and accessories (duffels, backpacks, totes, crossbodies, pouches, dopp kits) plus couture gowns, costume, upholstery and production pillow runs. The rare claim is **3D form from 2D pattern across categories**: sculptural beetle bags, gusseted barrel duffels and boxed-corner pouches use the same drafting skill as a corseted bodice or a channel-back chair. Production proof: lead patternmaker and product development at Rock Pillows Supply Co. (50 units in 5 days for an HGTV showcase); production pattern with spec card (NK001). Teaches patternmaking. Exhibited: Smithsonian American Art Museum; WSJ and Seattle Magazine coverage.
 
 ## Operating Context
 
