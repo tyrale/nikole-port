@@ -120,12 +120,32 @@ gallery:
 | 4 | Polish and QA | Accessibility and Lighthouse passes, cross-device screenshots, copy edit, OG images |
 | 5 | Launch | Actions deploy, custom domain, HTTPS, DNS check |
 
-## 11. Open questions
+## 11. Findings from the Google Drive (Dec 7)
 
-1. **Target job.** Theater or film costume shop, upholstery workroom, fashion house, or broad? This decides what's on the home page and the order of the disciplines.
-2. **Custom domain.** What is it, and is it registered yet? Apex (`name.com`) or `www`?
-3. **Name and credit.** How should she appear: full name, or a studio or brand name?
-4. **Original photos.** Are there higher-resolution originals than what's in the PDF?
-5. **Public contact.** Which email or socials can be shown publicly? Can the résumé be downloadable, maybe with the phone number and address removed?
-6. **Production/client names.** Is she allowed to name the shows, clients or designers she worked with?
-7. **Web design skills.** The skills you mentioned uploading aren't visible in this session. If they were added after it started, a new session (or committing them under `.claude/skills/` in this repo) will make them available.
+Everything in the shared "Nikole Diane" folder has been read: 381 files. Raw copies and notes are in the private vault, not here.
+
+**Brand (binding):** Deep Plum `#6A1E3A`, Warm Ivory `#F4EFEA`, Charcoal `#2B2B2B`, Olive `#7A8B3C`; Playfair Display + Montserrat. The style guide PDF's swatches show this same palette. Its "Cyan Blue / Bondi Blue / Metallic Gold" labels are template leftovers, and the 2023 Style Guide doc is superseded. Logos: the "Nikole Diane" signature is the maker's mark (footer), and the "ND" monogram is the favicon.
+
+**Audience (decided):** theatre and film **costume shops**. Name: **Nikole Koch**. Public contact: email + Orem, Utah. Stack: Astro. See `PRODUCT.md`.
+
+**Site map, re-weighted for costume shops** (from the helper's site map and blueprint):
+1. Home: a costume shown with its process, from rendering to pattern to performer
+2. Costume & Gowns: medieval bell-sleeve gown (rendering, pattern and finals all exist), 3D-flower ball gown (sketch and editorial shoot), butterfly tulle gown (sketch and shoot), teal crystal ball gown, lavender lace beaded gown, leather corset with armor
+3. Pattern Engineering & Construction: NK001 shirt production pattern, Stone cushion pattern, beetle bag pattern sets, muslin and crinoline
+4. Upholstery: red scalloped velvet chair, blue tufted loveseat, sculptural chairs; shown as cutouts on ivory
+5. Leather Goods & Accessories: beetle bags (with their patterns), duffels and totes
+6. Textile & Soft Furnishings: poufs, pyramid pillows, beetle pillow, patchwork quilt
+7. Surface & Illustration: moths, beetle, dahlia repeat, folk florals (new section; strong work)
+8. About + Skills + Recognition (Smithsonian, WSJ, Seattle Magazine) + Résumé download
+
+**Photography plan:** most photos are phone shots in a workshop. Furniture, bags and soft goods get AI background removal onto ivory (tested: works well). Garment and on-model shots are cropped and lightly corrected. Three files over 10 MB could not be fetched by the connector and must be downloaded by hand.
+
+**Design concepts:** three first-viewport sketches (A "The Fitting", B "Pattern Paper", C standard editorial) are in the private vault under `design/`. Awaiting a choice.
+
+## 12. Open questions
+1. Which concept direction: A, B or C?
+2. Which piece is the site map's "Purple Couture Gown"?
+3. Consent from the people shown in on-model photos (one may be a minor), and photographer credit for the editorial shoot.
+4. Can productions and clients be named?
+5. Custom domain.
+6. Catalog the 223 raw photos in the Drive's "Made" folder too?
