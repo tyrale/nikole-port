@@ -22,6 +22,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <meta name="theme-color" content="#F4EFEA" />
   <link rel="icon" type="image/png" href={`${base}favicon.png`} />
   <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+  <script is:inline>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal');
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +46,23 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <p class="tag-text">Nikole Koch · Patternmaker &amp; sample maker · Orem, Utah</p>
     <p><a href={`mailto:${email}`}>{email}</a></p>
   </footer>
+  <script>
+    const root = document.documentElement;
+    if (root.classList.contains('reveal')) {
+      const io = new IntersectionObserver((entries) => {
+        // pieces arriving together land one after another, left to right
+        entries.filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+          .forEach((e, i) => {
+            const el = e.target as HTMLElement;
+            el.style.setProperty('--d', `${Math.min(i, 5) * 0.09}s`);
+            el.classList.add('in');
+            io.unobserve(el);
+          });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    }
+  </script>
 </body>
 </html>
 
