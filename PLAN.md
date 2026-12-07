@@ -149,3 +149,8 @@ Everything in the shared "Nikole Diane" folder has been read: 381 files. Raw cop
 4. Can productions and clients be named?
 5. Custom domain.
 6. Catalog the 223 raw photos in the Drive's "Made" folder too?
+
+## 13. Next session (to do)
+- **Furniture pattern work:** Nikole will add photos of her furniture/upholstery patternmaking. Add them to "Pattern work beyond bags" as pattern → finished piece pairs (same pattern-piece panels), next to the red scalloped chair.
+- **Sketches:** add the sketch stage for bags when they arrive.
+- **Go live:** merge to `main`, set Pages source to "GitHub Actions", choose the custom domain.
