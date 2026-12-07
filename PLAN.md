@@ -1,0 +1,131 @@
+# Portfolio Site — Build Plan (draft for review)
+
+## 1. Goal
+
+A high-fashion, editorial portfolio that puts the **made objects** first: upholstery, sewn garments and costumes. It supports a job application, so a hiring manager should, within about 30 seconds, see the best pieces, the range of skills, and how to get a résumé or make contact.
+
+Principles:
+- **Imagery leads, text supports.** Large, uncropped photos, plenty of white space, little chrome.
+- **Show the craft, not only the result.** Process shots, materials, techniques and construction details, which are what a shop supervisor or designer hires on.
+- **Fast and static.** No server, database, CMS or tracking. Deploys from git.
+
+## 2. Tech stack (recommendation)
+
+| Concern | Choice | Why |
+| --- | --- | --- |
+| Site generator | **Astro** (static output) | Ships zero JS by default. Built-in image optimization (AVIF/WebP, responsive `srcset`). Content collections keep projects as simple Markdown files. |
+| Styling | Plain modern CSS with custom properties as design tokens from the style guide | No framework weight, full editorial control |
+| Interactivity | A little vanilla JS, as islands: gallery lightbox, work filter | Progressive enhancement; works without JS |
+| Fonts | Self-hosted (from the style guide, or a licensed or open editorial serif + sans) | No third-party requests; avoids layout shift |
+| Hosting | **GitHub Pages**, deployed with the official GitHub Actions workflow | Free, custom domain, HTTPS |
+| Contact | `mailto:` link and optional LinkedIn/Instagram links | Needs no form service |
+
+Alternative if you want zero tooling: hand-written HTML/CSS. It's simpler, but we'd lose automatic image resizing, and that matters a lot on a photo-heavy site. I recommend Astro.
+
+## 3. Site map
+
+1. **Home**: full-bleed hero image (one signature piece), name and one-line positioning, then a curated "Selected Work" grid of 6–9 strongest pieces in a varied, magazine-style layout.
+2. **Work** (index): every project, filterable by discipline (**Upholstery · Sewing · Costume**, plus any others that come out of the material).
+3. **Project pages**, one per piece:
+   - Hero image and title, year, production/client
+   - Short narrative: the brief, the challenge, what she did
+   - Spec sidebar: role, materials, techniques (e.g. hand-tied springs, channel back, boning, draping, pattern drafting), timeline or hours
+   - Gallery: finished piece, detail and close-up shots, process/construction
+   - Previous/next project navigation
+4. **About**: portrait, bio, skills and equipment list, training, and a **Download Résumé (PDF)** button.
+5. **Contact**: email and socials. This could also be just a footer plus a section on About.
+
+## 4. Content model
+
+Each project is one Markdown file with frontmatter, so adding a piece later means adding one file and a folder of photos:
+
+```yaml
+title: "Victorian Bodice — 'Production Name'"
+slug: victorian-bodice
+discipline: costume          # upholstery | sewing | costume
+year: 2025
+client: "Theatre / Client / Personal"
+role: "Cutter / Draper / Stitcher"
+materials: ["silk taffeta", "coutil", "spiral steel boning"]
+techniques: ["flat patterning", "hand-finished eyelets"]
+featured: true               # appears on Home
+order: 3
+cover: ./images/cover.jpg
+gallery:
+  - { src: ./images/detail-01.jpg, alt: "...", caption: "...", kind: detail }
+  - { src: ./images/process-01.jpg, alt: "...", kind: process }
+```
+
+## 5. Design direction (refined once the style guide arrives)
+
+- **Editorial / lookbook feel.** Asymmetric grids, generous margins, oversized display type paired with small, wide-tracked labels (the convention of fashion magazines and atelier sites).
+- **Type:** a high-contrast display serif with a clean grotesk for UI and specs, unless the style guide says otherwise.
+- **Color:** a restrained, mostly neutral ground so the textiles carry the color. Accent colors come from the style guide.
+- **Motion:** subtle only: image fade-in on scroll and smooth lightbox. Respects `prefers-reduced-motion`.
+- **Detail views:** let viewers zoom into stitching, tufting and fabric texture, because that's the evidence of skill.
+- The style guide wins wherever it conflicts with any of the above.
+
+## 6. Images (the most important technical piece)
+
+1. **Pull from the PDF portfolio** with `pdfimages`/PyMuPDF at native resolution, and extract project text as a first content draft.
+2. **Prefer original photos** wherever they exist. PDF-embedded images are usually compressed and downsized.
+3. Astro generates responsive AVIF/WebP sizes at build time, with lazy loading and explicit dimensions (no layout shift).
+4. Every image gets real `alt` text describing the piece and technique.
+5. Strip EXIF/GPS metadata from originals before committing.
+
+## 7. Quality bar
+
+- Lighthouse 95+ on Performance, Accessibility, Best Practices and SEO.
+- WCAG 2.2 AA: contrast, keyboard-navigable lightbox, focus states, semantic headings.
+- Responsive from 360px phones to large desktop monitors, because recruiters often open links on a phone.
+- SEO and sharing: per-page titles and descriptions, Open Graph images (a link pasted into an email or LinkedIn shows a good preview), `sitemap.xml`, JSON-LD `Person` schema.
+- A print stylesheet so a project page prints cleanly as a leave-behind.
+
+## 8. Repo structure (planned)
+
+```
+/
+├── public/
+│   ├── CNAME                # custom domain
+│   ├── resume.pdf
+│   └── fonts/
+├── src/
+│   ├── content/projects/    # one folder per project: index.md + images/
+│   ├── components/          # Hero, ProjectGrid, Gallery, Lightbox, SpecList, Filter…
+│   ├── layouts/
+│   ├── pages/               # index, work/, work/[slug], about
+│   └── styles/tokens.css    # design tokens from the style guide
+├── .github/workflows/deploy.yml
+└── astro.config.mjs
+```
+
+## 9. Deployment: GitHub Pages and custom domain
+
+1. GitHub Actions workflow (`withastro/action` → `actions/deploy-pages`) builds and deploys on every push to `main`.
+2. Repo **Settings → Pages → Source: GitHub Actions**.
+3. `public/CNAME` contains the domain. In repo settings, set the custom domain and tick **Enforce HTTPS**.
+4. DNS at the registrar:
+   - Apex (`example.com`): `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, plus `AAAA` records for IPv6
+   - `www`: `CNAME` → `tyrale.github.io`
+5. Recommended: verify the domain under your GitHub account's Pages settings, which prevents domain takeover.
+
+## 10. Phases
+
+| # | Phase | Output |
+| --- | --- | --- |
+| 0 | **Repo prep** (done) | Public site repo `tyrale/nikole-port`; private asset vault `tyrale/nikole-portfolio` (`source-materials/`) |
+| 1 | Intake | Read the résumé, PDF and style guide. Extract images and text. Write a content inventory listing every project, its images and the gaps. **Review checkpoint.** |
+| 2 | Design tokens and layout prototype | Type, color, spacing and grid built as a home page plus one project page with real content. **Review checkpoint.** |
+| 3 | Full build | All pages and projects, gallery/lightbox, filter, About and résumé |
+| 4 | Polish and QA | Accessibility and Lighthouse passes, cross-device screenshots, copy edit, OG images |
+| 5 | Launch | Actions deploy, custom domain, HTTPS, DNS check |
+
+## 11. Open questions
+
+1. **Target job.** Theater or film costume shop, upholstery workroom, fashion house, or broad? This decides what's on the home page and the order of the disciplines.
+2. **Custom domain.** What is it, and is it registered yet? Apex (`name.com`) or `www`?
+3. **Name and credit.** How should she appear: full name, or a studio or brand name?
+4. **Original photos.** Are there higher-resolution originals than what's in the PDF?
+5. **Public contact.** Which email or socials can be shown publicly? Can the résumé be downloadable, maybe with the phone number and address removed?
+6. **Production/client names.** Is she allowed to name the shows, clients or designers she worked with?
+7. **Web design skills.** The skills you mentioned uploading aren't visible in this session. If they were added after it started, a new session (or committing them under `.claude/skills/` in this repo) will make them available.

@@ -1,0 +1,21 @@
+# dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# env / OS / editor
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw source material never goes in this PUBLIC repo.
+# Originals, PDFs, résumé source, brand files and notes live in the private
+# vault repo (tyrale/nikole-portfolio → source-materials/).
+source-materials/
+_raw/
+*.psd
+*.ai
+*.indd
