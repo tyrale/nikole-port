@@ -23,11 +23,12 @@ const rest = bags.filter((b) => b !== sling);
   <section class="hero" aria-labelledby="name">
     <div class="intro">
       <h1 id="name">Nikole <span>Koch</span></h1>
-      <p class="lede">Patternmaker and sample maker. She drafts the flat pattern for a three-dimensional bag, builds the sample, and corrects the pattern until the two agree.</p>
+      <p class="lede">Designer and patternmaker experienced in clothing, bags and accessories, home goods, furniture and product development from sketch through samples.</p>
       <dl class="spec">
-        <dt class="tag-text">Drafts</dt><dd>Production patterns for bags, accessories and sculpted soft goods</dd>
-        <dt class="tag-text">Builds</dt><dd>Complete samples on industrial machines, cutting through finishing</dd>
-        <dt class="tag-text">Materials</dt><dd>Woven, coated and vinyl fabrics, leather, foam</dd>
+        <dt class="tag-text">Design</dt><dd>Strong eye for color, proportion and texture</dd>
+        <dt class="tag-text">Patternmaking</dt><dd>Three-dimensional thinker with a strong understanding of complex construction</dd>
+        <dt class="tag-text">Sewing</dt><dd>Over 30 years of experience in diverse work from bridal to upholstery, including experience sewing leather, vinyl and heavy fabrics</dd>
+        <dt class="tag-text">Product development</dt><dd>Material and cost conscious with an eye for detail. Passionate about fulfilling a brief and producing quality work</dd>
         <dt class="tag-text">Based</dt><dd>Orem, Utah</dd>
       </dl>
       <div class="actions">
@@ -61,7 +62,6 @@ const rest = bags.filter((b) => b !== sling);
   <section id="bags" class="bags" aria-labelledby="bags-h">
     <header class="section-head">
       <h2 id="bags-h">Bags &amp; <em>accessories</em></h2>
-      <p>{rest.length} more samples, each drafted from her own pattern and built by her. The notes on every piece are hers: materials, closure, lining, structure and edge finish. Open a piece for all its photos.</p>
     </header>
     <div class="table">
       {rest.map((b, i) => <BagPiece bag={b} tilt={tilts[i % tilts.length]} />)}
