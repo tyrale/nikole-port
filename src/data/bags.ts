@@ -57,12 +57,12 @@ export const bags: Bag[] = [
     ],
   }, 3),
   bag({
-    slug: 'leopard-doctor-duffel', name: 'Grey leopard doctor duffel', type: 'Duffel',
-    panel: { src: get('cut05.png'), kind: 'cut', alt: 'Grey leopard-print vinyl doctor-style duffel with two handles' },
+    slug: 'leopard-doctor-duffel', name: 'Grey leopard tool duffel', type: 'Duffel',
+    panel: { src: get('cut05.png'), kind: 'cut', alt: 'Grey leopard-print vinyl tool duffel with two handles' },
     specs: [['Outer', 'Vinyl'], ['Closure', 'Zipper'], ['Handles', 'Vinyl'], ['Lining', 'Unlined'], ['Edges', 'Turned and topstitched']],
     photos: [
-      { src: get('bag05-1.jpg'), alt: 'Grey leopard-print doctor duffel from the side' },
-      { src: get('bag05-2.jpg'), alt: 'End view of the doctor duffel showing the gusset', caption: 'End view' },
+      { src: get('bag05-1.jpg'), alt: 'Grey leopard-print tool duffel from the side' },
+      { src: get('bag05-2.jpg'), alt: 'End view of the tool duffel showing the gusset', caption: 'End view' },
     ],
   }, 4),
   bag({
