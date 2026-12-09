@@ -38,7 +38,7 @@ export const bags: Bag[] = [
   }, 1),
   bag({
     slug: 'green-beetle-crossbody', name: 'Green beetle crossbody', type: 'Crossbody',
-    panel: { src: get('cut01.png'), kind: 'cut', alt: 'Beetle-shaped crossbody in green and white striped vinyl with a teal head panel and lime spots' },
+    panel: { src: get('bag01-panel.jpg'), kind: 'photo', alt: 'Beetle-shaped crossbody in green and white striped vinyl with a teal head panel and lime spots, standing on a porch step' },
     specs: [['Outer', 'Vinyl'], ['Closure', 'Zipper'], ['Strap', 'Vinyl'], ['Lining', 'Fabric'], ['Edges', 'Turned and topstitched']],
     note: 'Appliqué embellishment and embroidery.',
     photos: [

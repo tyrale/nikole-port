@@ -38,6 +38,7 @@ const widths = size === 'lg' ? [480, 720, 1000] : [360, 540, 760];
   .frame.cut { padding: 10% 12% 4%; }
   .frame.cut :global(img) { filter: drop-shadow(0 14px 14px rgba(43,43,43,.22)); }
   .frame.photo :global(picture), .frame.photo :global(img) { width: 100%; height: 100%; }
+  .frame.photo { overflow: hidden; } /* hold the frame's aspect ratio even for tall photos */
   .frame.photo :global(img) { object-fit: cover; }
   .label { padding-top: 16px; display: grid; gap: 4px; }
   .label .tag-text { color: var(--ink-soft); margin-top: 4px; }
